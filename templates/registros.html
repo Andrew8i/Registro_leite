@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{url_for('static', filename='css/style.css')}}">
+    <link rel="stylesheet" href="{{url_for('static', filename='css/index.css')}}">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+    <title>Registar</title>
+
+</head>
+<body>
+    <div class="container">
+        <header>
+            <nav class="navbar fixed-top bg-body-tertiary">
+                <div class="container-fluid">
+                    <a class="navbar-brand" href="{{url_for('home')}}">Registrar leite</a>
+                </div>
+            </nav>
+            
+       </header> 
+        <main>  
+            <form method="post" action="{{ url_for('registro') }}" enctype="multipart/form-data" class="row g-3">
+                <div class="mb-3">
+                    <label for="data" class="form-label"> <H2>Data
+                    </H2></label>
+                    <input type="month" class="form-control" id="data" placeholder="Year/Month" name="data" required>
+                </div>
+                <div class="d-grid gap-2 col-6 mx-auto">
+                        <button class="btn btn-primary" type="submit">Buscar</button>
+                </div>
+            </form>
+
+                <table class="table table-bordered">
+                <thead>
+                <h2>Registros</h2>
+                <tr>
+                <th scope="col">Data</th>
+                <th scope="col">Manhã</th>
+                <th scope="col">Tarde</th>
+                <th scope="col">Total</th>
+                <th scope="col">Entregue</th>
+                </tr>
+            </thead>
+            <tbody>
+                {%for i in registros%}
+                <tr>
+                <td>{{ i.data.strftime('%d/%m/%Y') }}</td>
+                <td>{{i.leite_manha}}</td>
+                <td>{{i.leite_tarde}}</td>
+                <td>{{i.leite_total}}</td>
+                <td>{{i.leite_entregue}}</td>
+                          
+                <td>
+
+                <form action="{{ url_for('excluir', id=i['id']) }}" method="POST" style="display:inline;"
+                    onsubmit="return confirm('Deseja excluir este registro?')">
+                    <input type="hidden">
+                    <button type="submit" class="btn btn-sm btn-danger">Excluir</button>
+                </form>
+                </td>
+                  
+                
+                </tr>
+                {%endfor%}
+            </tbody>
+            </table>
+            
+            
+        </main>
+        
+        
+
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js" integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q" crossorigin="anonymous"></script>
+</body>
+</html>
