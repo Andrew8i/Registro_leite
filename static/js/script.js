@@ -6,7 +6,6 @@
 
 
 // closeBtn.addEventListener("click", ()=> {modal.classList.remove("open")});
-
 const modal= document
     .querySelector('dialog');
     
@@ -16,3 +15,19 @@ function openModal(){
 function closeModal(){
     modal.close();
 }
+const form = document.querySelector('#form');
+
+form.addEventListener('submit',function(e){
+    e.preventDefault();
+    const data = document.querySelector('#data').value;
+
+       const regex = /^\d{4}\/(0[1-9]|1[0-2])$/;
+
+    if (!regex.test(data)) {
+        alert("Formato inválido! Use: YYYY/MM");
+        return; 
+    } else {
+        this.submit();
+    }
+})
+

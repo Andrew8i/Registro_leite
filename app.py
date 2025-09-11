@@ -71,6 +71,7 @@ def registro():
         extract('month', Registro_leite.data) == mes).all()
 
 
+
     else:
         hoje = datetime.now()
         mes = hoje.month
